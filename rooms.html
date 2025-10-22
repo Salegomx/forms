@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Ejemplo</title>
+		<link href="//openhotel.com/templates/general/js/core/styles/styles.css" rel="stylesheet" type="text/css" />
+		<link href="//openhotel.com/templates/general/js/jqueryui/styles.css" rel="stylesheet" type="text/css" />
+		<link href="//openhotel.com/templates/general/js/select/styles.css" rel="stylesheet" type="text/css" />
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/start.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/core/main.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/utilities/main.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/jqueryui/main.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/core/ui.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/ajaxform/main.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/ajaxreport/main.js"></script>
+		<script type="text/javascript" src="//openhotel.com/templates/general/js/select/main.js"></script>
+		<script src="//openhotel.com/templates/general/js/migrate.js"></script>
+		<style>
+			.body {
+				background: #cccccc;
+				margin: 0;
+				padding: 0;
+			}
+			.formContainer {
+				box-sizing: border-box;
+				max-width: 760px;
+				margin-inline: auto;
+				background: #fff;
+				padding: 50px 10px;
+				min-height: 100vh;
+			}
+		</style>
+	</head>
+	<body class="body">
+		<main class="formContainer">
+			<div class="titleBar" data-color="black">
+				<section data-name="title" data-align="left">Booking.com Property Details</section>
+				<section data-name="information">
+					<input type="hidden" name="hotel_code" id="hotel_code" value="123456789" />
+					Hotel Code: 123456789
+				</section>
+			</div>
+			<style>
+				#bcomForm div.row:nth-child(2n),
+				#bcomForm div.translationContainer:nth-child(2n + 1) {
+					background-color: #eeeeee;
+				}
+			</style>
+			<form id="bcomForm" name="bcomForm" method="post" action="#" onsubmit="return false">
+
+                <div id="loadingContainer" style="display:none"><br><br><img src="//openhotel.com/common/images/key_animated.gif"> </div>
+                <div id="errorContainer" class="red" style="display:none;font-weight:normal;text-align:center;border:0" align="center"></div>
+                <div id="successContainer" class="green" style="display:none;font-weight:normal;text-align:center;border:0" align="center"></div>
+
+				<div id="formContainer">
+					<main class="form">
+						<div class="grid row" data-columns="2">
+							<section style="width: 66.6%">
+								<label style="width: 150px" for="property_name">Name:</label>
+								<input style="width: 305px" type="text" id="property_name" name="property_name" value="The Grand Hotel" />
+							</section>
+							<section style="width: 33.3%">
+								<label style="text-align: right; width: 77px; margin-right: 38px">Status:</label>
+								<div style="width: 105px; overflow: hidden">
+									<span class="textScroll" style="font-weight: 400; text-transform: capitalize">Closed Forever Book-Off</span>
+								</div>
+							</section>
+						</div>
+
+						<div class="grid row" data-columns="3">
+							<section>
+								<label style="width: 150px" for="room_count">Room Count:</label>
+								<select id="room_count" name="room_count" style="width: 70px">
+									<option>- Select Rooms -</option>
+									<option value="1">1</option>
+									<option value="2">2</option>
+									<option value="3">3</option>
+									<option value="4">4</option>
+									<option selected value="5">5</option>
+									<option value="6">6</option>
+									<option value="7">7</option>
+									<option value="8">8</option>
+									<option value="9">9</option>
+									<option value="10">10</option>
+								</select>
+							</section>
+							<section>
+								<label style="width: 120px" for="floor_count">Floor Count:</label>
+								<select id="floor_count" name="floor_count" style="width: 99px">
+									<option>- Select Floors -</option>
+									<option selected value="1">1</option>
+									<option value="2">2</option>
+									<option value="3">3</option>
+									<option value="4">4</option>
+									<option value="5">5</option>
+								</select>
+							</section>
+							<section>
+								<label style="text-align: right; width: 70px; margin-right: 45px" for="stars">Stars:</label>
+								<select id="floor_count" name="floor_count" style="width: 105px">
+									<option>- Select Stars -</option>
+									<option selected value="1">1</option>
+									<option value="2">2</option>
+									<option value="3">3</option>
+									<option value="4">4</option>
+									<option value="5">5</option>
+								</select>
+							</section>
+						</div>
+
+						<div class="grid row" data-columns="2">
+							<section>
+								<label style="width: 150px" for="property_id">Property ID:</label>
+								<span style="font-weight: 400">123456789</span>
+							</section>
+							<section>
+								<label style="width: 150px" for="property_category">Property Category</label>
+								<select id="property_category" name="property_category" style="width: 190px">
+									<option value="">- Select Property Category -</option>
+									<option value="3" data-category="201">Apartment</option>
+									<option value="4" data-category="208">Bed and Breakfast</option>
+									<option value="5" data-category="220">Cabin or Bungalow</option>
+									<option value="6" data-category="214">Campground</option>
+									<option value="7" data-category="228">Chalet</option>
+									<option value="8" data-category="220">Condominium</option>
+								</select>
+							</section>
+						</div>
+
+						<div class="grid row" data-columns="2">
+							<section>
+								<label style="width: 150px" for="currency_code">Currency:</label>
+								<select style="width: 180px" id="currency_code" name="currency_code">
+									<option value="">- Select Currency -</option>
+									<option value="EUR">EUR - Euro</option>
+									<option value="USD" selected="">USD - United States Dollar</option>
+									<option value="BHD">BHD - Bahrain dinar</option>
+									<option value="BWP">BWP - Botswana pula</option>
+								</select>
+							</section>
+							<section>
+								<label style="width: 150px" for="legal_entity_id">Legal Entity ID:</label>
+								<input style="width: 185px" type="text" id="legal_entity_id" name="legal_entity_id" value="12345" />
+							</section>
+						</div>
+
+						<div class="yellow">
+							<div class="grid" data-columns="2">
+								<section>
+									<div class="grid" style="margin-bottom: 10px">
+										<label for="checkin_from" style="width: 225px">Check In From:</label>
+										<select id="checkin_from" name="checkin_from" style="width: 105px">
+											<option value="">- Select -</option>
+											<option value="00:00">12:00 AM</option>
+											<option value="00:15">12:15 AM</option>
+											<option value="00:30">12:30 AM</option>
+											<option value="00:45">12:45 AM</option>
+										</select>
+									</div>
+									<div class="grid">
+										<label for="checkin_until" style="width: 225px">Check In Until:</label>
+										<select id="checkin_until" name="checkin_until" style="width: 105px">
+											<option value="">- Select -</option>
+											<option value="00:00">12:00 AM</option>
+											<option value="00:15">12:15 AM</option>
+											<option value="00:30">12:30 AM</option>
+											<option value="00:45">12:45 AM</option>
+										</select>
+									</div>
+								</section>
+								<section>
+									<div class="grid" style="margin-bottom: 10px">
+										<label for="checkout_from" style="width: 235px">Check Out From:</label>
+										<select id="checkout_from" name="checkout_from" style="width: 105px">
+											<option value="">- Select -</option>
+											<option value="00:00">12:00 AM</option>
+											<option value="00:15">12:15 AM</option>
+											<option value="00:30">12:30 AM</option>
+											<option value="00:45">12:45 AM</option>
+										</select>
+									</div>
+									<div class="grid">
+										<label for="checkout_until" style="width: 235px">Check Out Until:</label>
+										<select id="checkout_until" name="checkout_until" style="width: 105px">
+											<option value="">- Select -</option>
+											<option value="00:00">12:00 AM</option>
+											<option value="00:15">12:15 AM</option>
+											<option value="00:30">12:30 AM</option>
+											<option value="00:45">12:45 AM</option>
+										</select>
+									</div>
+								</section>
+							</div>
+						</div>
+					</main>
+					<br />
+
+					<div class="titleBar" data-color="black">
+						<section data-name="title">Address</section>
+					</div>
+					<main class="form">
+						<div class="grid row" data-columns="1">
+							<section>
+								<label style="width: 150px" for="address_line">Address Line:</label>
+								<input type="text" id="address_line" name="address_line" style="width: 553px" value="1234 Address Line, CA" />
+							</section>
+						</div>
+
+						<div class="grid row" data-columns="2">
+							<section>
+								<label style="width: 150px" for="city_name">City:</label>
+								<input style="width: 175px" type="text" id="city_name" name="city_name" value="City Name" />
+							</section>
+							<section>
+								<label style="width: 150px" for="postal_code">ZIP:</label>
+								<input style="width: 188px" type="text" id="postal_code" name="postal_code" value="12345" />
+							</section>
+						</div>
+
+						<div class="grid row" data-columns="2">
+							<section>
+								<label style="width: 150px" for="country_code">Country:</label>
+								<select class="" autocomplete="country" name="country_code" id="country_code" style="width: 180px" title="Select A Country">
+									<option value="">- Select Country -</option>
+									<option value="US" title="United States" selected="">United States</option>
+									<option value="CA" title="Canada">Canada</option>
+									<option value="CH" title="China">China</option>
+									<option value="MX" title="Mexico">Mexico</option>
+								</select>
+							</section>
+							<section>
+								<label for="display_address" style="width: 90%">Display Address Publicly:</label>
+								<input type="checkbox" id="display_address" name="display_address" checked />
+							</section>
+						</div>
+
+						<div class="grid yellow" data-columns="2">
+							<section>
+								<label style="width: 150px" for="longitude">Longitude:</label>
+								<input type="hidden" id="longitude" name="longitude" value="123.12345" />
+								<span style="font-weight: 400">123.12345</span>
+							</section>
+							<section>
+								<label style="width: 150px" for="latitude">Latitude:</label>
+								<input type="hidden" id="longitude" name="longitude" value="123.12345" />
+								<span style="font-weight: 400">123.12345</span>
+							</section>
+						</div>
+					</main>
+					<br />
+
+					<div class="titleBar" data-color="black">
+						<section data-name="title">Languages</section>
+					</div>
+					<main class="form">
+						<div class="grid row" data-columns="2">
+							<section>
+								<label for="primary_language" style="width: 100%">Primary Language:</label>
+								<select id="primary_language" name="primary_language" style="width: 330px; margin-top: 5px">
+									<option value="">- Select Language -</option>
+									<option value="af">Afrikaans</option>
+									<option value="ar">Arabic</option>
+									<option value="az">Azerbaijani</option>
+									<option value="be">Belarusian</option>
+								</select>
+							</section>
+							<section>
+								<label for="languages_spoken" style="width: 100%">Languages Spoken (comma-separated):</label>
+								<input type="text" id="languages_spoken" name="languages_spoken" style="width: 335px; margin-top: 5px" placeholder="en, es, fr" />
+							</section>
+						</div>
+
+						<div id="translationsContainer" style="padding: 0"></div>
+
+						<div class="yellow" style="text-align: center; border-top: none">
+							<label for="addTranslation" style="float: none; margin-right: 5px">Add New Translation:</label>
+							<select id="addTranslation" name="addTranslation">
+								<option value="">- Select Language -</option>
+								<option value="af">Afrikaans</option>
+								<option value="ar">Arabic</option>
+								<option value="az">Azerbaijani</option>
+								<option value="be">Belarusian</option>
+							</select>
+							<input type="submit" class="button" data-color="green" id="submit" name="submit" value="Go" onclick="myServiceManager.addTranslationRow()" style="padding: 2px 8px" />
+						</div>
+					</main>
+				</div>
+				<br />
+
+				<div style="text-align: center">
+					<input class="button" data-color="green" id="submit" name="submit" type="submit" value="Submit" onclick="myServiceManager.submit()" />
+				</div>
+			</form>
+			<script type="text/javascript">
+				function serviceManager() {
+                    var translationRow = '<DIV CLASS="grid translationContainer" DATA-COLUMNS="2" STYLE="padding: 10px 10px 15px;border-top:1px solid #ccc"><INPUT TYPE="hidden" ID="translation_code_%x%" NAME="translation_code_%x%"><DIV CLASS="grid" DATA-COLUMNS="2" DATA-ALIGN="outer"><SECTION><SPAN ID="translationHeading_%x%" STYLE="display:block;margin-bottom:5px;color:#4594fb"></SPAN></SECTION><SECTION><A HREF="javascript:" ONCLICK="myServiceManager.deleteRow(this)"><IMG SRC="//openhotel.com/common/images/checkmark_no.svg" ALT="Remove" BORDER="0" STYLE="margin-right:15px;width:18px"></A></SECTION></DIV><DIV CLASS="grid" DATA-COLUMNS="1" STYLE="margin-block:10px"><SECTION><LABEL STYLE="width:100%" FOR="address_line_translated_%x%">Address Line (Translated):</LABEL><INPUT STYLE="width:695px;margin-top:5px" TYPE="text" ID="address_line_translated_%x%" NAME="address_line_translated_%x%" PLACEHOLDER="Address Line Translated"></SECTION></DIV><DIV CLASS="grid" DATA-COLUMNS="2"><SECTION><LABEL STYLE="width:100%" FOR="property_name_translated_%x%">Property Name (Translated):</LABEL><INPUT TYPE="text" ID="property_name_translated_%x%" NAME="property_name_translated_%x%" PLACEHOLDER="Property Name Translated" STYLE="width:320px;margin-top:5px"></SECTION><SECTION><LABEL STYLE="width:100%" FOR="city_name_translated_%x%">City Name (Translated):</LABEL><INPUT TYPE="text" ID="city_name_translated_%x%" NAME="city_name_translated_%x%" PLACEHOLDER="City Name Translated" STYLE="width:335px;margin-top:5px"></SECTION></DIV></DIV>';
+
+					this.currentUrl = "#";
+
+					this.addTranslationRow = function () {
+						myServiceManager.addRow();
+
+						var thisContainer = jQuery(".translationContainer:last");
+						var newTranslationCode = jQuery("#addTranslation").find("option:selected").val();
+						var newTranslationName = jQuery("#addTranslation").find("option:selected").text();
+
+						thisContainer.find("[id^=translation_code_]").val(newTranslationCode);
+						thisContainer.find("[id^=translationHeading]").text("Translation: " + newTranslationName);
+
+						return false;
+					};
+
+                    this.addRow = function () {
+						var formtag = jQuery("#bcomForm");
+						var translationContainer = jQuery("#translationsContainer", formtag);
+						var thisCount = parseInt(translationContainer.find(".translationContainer").length + 1);
+						var regex = new RegExp("%x%", "g");
+						var newRow = translationRow.replace(regex, thisCount);
+
+						translationContainer.append(newRow);
+
+						return false;
+					};
+
+					this.deleteRow = function (el) {
+						el.closest(".translationContainer").remove();
+					};
+
+					this.submit = function () {
+						var formtag = jQuery("#bcomForm");
+						var errorLayer = jQuery("#errorContainer", formtag);
+						var formLayer = jQuery("#formContainer", formtag);
+						var loadingLayer = jQuery("#loadingContainer", formtag);
+						var successLayer = jQuery("#successContainer", formtag);
+						var prop_category = jQuery("#property_category").find("option:selected").attr("data-category");
+
+						jQuery(errorLayer).empty().hide();
+						jQuery(formLayer).hide();
+						jQuery(loadingLayer).show();
+						jQuery(successLayer).empty().hide();
+
+						jQuery(formtag).ajaxSubmit({
+							dataType: "json",
+							data: { booking_property_category: prop_category },
+							success: function (json) {
+								var DoCommit = json.DOCOMMIT;
+								var definition = json.DEFINITION;
+
+								if (DoCommit == 1) {
+									jQuery(loadingLayer).hide();
+									jQuery(formLayer).show();
+									jQuery(errorLayer).empty().hide();
+									jQuery(successLayer).html("Success").show("fast");
+
+									setTimeout(function () {
+										myHistoryManager.loadContent(myServiceManager.currentUrl);
+									}, 3000);
+								} else {
+									jQuery(errorLayer).empty().html(definition).show("fast");
+									jQuery(formLayer).show();
+									jQuery(loadingLayer).hide();
+									jQuery(successLayer).empty().hide();
+								}
+							},
+							error: function () {
+								jQuery(errorLayer).empty().html("There was an unknown error submitting the form information").show("fast");
+								jQuery(formLayer).show();
+								jQuery(loadingLayer).hide();
+								jQuery(successLayer).empty().hide();
+							},
+						});
+
+						return false;
+					};
+				}
+
+				myServiceManager = new serviceManager();
+
+				jQuery(document).ready(function () {
+					myServiceManager.start();
+				});
+			</script>
+		</main>
+	</body>
+</html>
